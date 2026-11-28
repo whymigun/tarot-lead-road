@@ -302,6 +302,15 @@ select:focus {
   letter-spacing: 0.08em;
 }
 
+.card-slot {
+  width: 112px;
+  text-align: center;
+}
+
+.card-slot .card-face {
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .app-shell {
     padding: 16px 12px 48px;
@@ -309,5 +318,10 @@ select:focus {
 
   .bubble {
     max-width: 92%;
+  }
+
+  .list-item {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
