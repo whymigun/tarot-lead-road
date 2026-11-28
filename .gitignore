@@ -11,6 +11,9 @@ dist/
 # Qoder Sites 部署元数据（仅本机使用）
 *.qoder.site
 
+# 参赛提交材料（仅本机保留，不入库）
+作品介绍.md
+
 # 测试与构建缓存
 coverage/
 .vite/
