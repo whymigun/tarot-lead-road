@@ -55,9 +55,23 @@ describe('buildReadingMessages', () => {
     expect(content).toContain('拓展')
     expect(content).toContain('positionId')
   })
+
+  it('向模型暴露每个位置可用的 positionId', () => {
+    const messages = buildReadingMessages(makeSession())
+    const content = messages[messages.length - 1].content
+    expect(content).toContain('past')
+    expect(content).toContain('present')
+    expect(content).toContain('future')
+  })
 })
 
 describe('parseReading', () => {
+  const hints = [
+    { id: 'past', title: '过去' },
+    { id: 'present', title: '现在' },
+    { id: 'future', title: '未来' },
+  ]
+
   it('解析合法 JSON', () => {
     const parsed = parseReading(validReading)!
     expect(parsed.overview).toBe('整体牌面显示…')
@@ -80,6 +94,52 @@ describe('parseReading', () => {
     )!
     expect(parsed.advice).toEqual(['a'])
   })
+
+  it('将中文位置标题归一化为 positionId', () => {
+    const parsed = parseReading(
+      JSON.stringify({
+        overview: 'o',
+        positions: [
+          { positionId: '过去', interpretation: 'A' },
+          { positionId: '现在', interpretation: 'B' },
+          { positionId: '未来', interpretation: 'C' },
+        ],
+      }),
+      hints,
+    )!
+    expect(parsed.positions).toMatchObject({ past: 'A', present: 'B', future: 'C' })
+  })
+
+  it('接受对象映射形式的 positions', () => {
+    const parsed = parseReading(
+      JSON.stringify({ overview: 'o', positions: { past: 'A', 现在: 'B', 未来: 'C' } }),
+      hints,
+    )!
+    expect(parsed.positions).toMatchObject({ past: 'A', present: 'B', future: 'C' })
+  })
+
+  it('接受 position/text 等常见字段别名与序号键', () => {
+    const parsed = parseReading(
+      JSON.stringify({
+        overview: 'o',
+        positions: [
+          { position: '1', text: 'A' },
+          { position: '2', content: 'B' },
+          { position: '3', meaning: 'C' },
+        ],
+      }),
+      hints,
+    )!
+    expect(parsed.positions).toMatchObject({ past: 'A', present: 'B', future: 'C' })
+  })
+
+  it('无键名的字符串数组按位置顺序对应', () => {
+    const parsed = parseReading(
+      JSON.stringify({ overview: 'o', positions: ['A', 'B', 'C'] }),
+      hints,
+    )!
+    expect(parsed.positions).toMatchObject({ past: 'A', present: 'B', future: 'C' })
+  })
 })
 
 describe('generateReading', () => {
@@ -93,6 +153,26 @@ describe('generateReading', () => {
       reversed: true,
     })
     expect(reading.positions[2].interpretation).toContain('圆满')
+    expect(reading.degraded).toBeUndefined()
+  })
+
+  it('模型用中文位置名作键时仍能落位', async () => {
+    const byTitle = JSON.stringify({
+      overview: 'o',
+      positions: [
+        { positionId: '过去', interpretation: '过去的解读' },
+        { positionId: '现在', interpretation: '现在的解读' },
+        { positionId: '未来', interpretation: '未来的解读' },
+      ],
+      advice: [],
+      gentleNote: '',
+    })
+    const reading = await generateReading(makeSession(), createFakeProvider([byTitle]))
+    expect(reading.positions.map((p) => p.interpretation)).toEqual([
+      '过去的解读',
+      '现在的解读',
+      '未来的解读',
+    ])
     expect(reading.degraded).toBeUndefined()
   })
 

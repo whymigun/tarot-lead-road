@@ -33,7 +33,7 @@ export function buildReadingMessages(session: Session): ChatMessage[] {
       const keywords = card
         ? (drawn.reversed ? card.reversedKeywords : card.uprightKeywords).join('、')
         : ''
-      return `${index + 1}. 位置「${position?.title ?? drawn.positionId}」（${position?.meaning ?? ''}）
+      return `${index + 1}. 位置「${position?.title ?? drawn.positionId}」（positionId：${drawn.positionId}；${position?.meaning ?? ''}）
    牌：《${card?.nameZh ?? drawn.cardId}》 ${drawn.reversed ? '逆位' : '正位'}；牌义关键词：${keywords}`
     })
     .join('\n')
@@ -58,7 +58,7 @@ ${drawLines}
 
 【写作要求】
 - overview：对整体牌面的综合判断，100–200 字；
-- positions：为每一个位置写 80–150 字解读，positionId 必须与上述位置一一对应并按顺序输出；
+- positions：为每一个位置写 80–150 字解读；positionId 必须使用上面每个位置标注的 positionId 值，并严格按位置顺序输出；
 - advice：3–5 条具体可执行的行动建议；
 - gentleNote：一句非宿命论的温柔提醒；
 - 牌义必须与给定关键词一致，不编造；

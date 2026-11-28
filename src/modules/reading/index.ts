@@ -29,8 +29,9 @@ export async function generateReading(session: Session, llm: LLMProvider): Promi
   }
 
   const messages = buildReadingMessages(session)
+  const hints = spread.positions.map((position) => ({ id: position.id, title: position.title }))
   const first = await collectStream(llm.stream(messages))
-  let parsed = parseReading(first)
+  let parsed = parseReading(first, hints)
 
   if (!parsed) {
     const retryMessages: ChatMessage[] = [
@@ -43,7 +44,7 @@ export async function generateReading(session: Session, llm: LLMProvider): Promi
       },
     ]
     const second = await collectStream(llm.stream(retryMessages))
-    parsed = parseReading(second)
+    parsed = parseReading(second, hints)
   }
 
   if (!parsed) {
