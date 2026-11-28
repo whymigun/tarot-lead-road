@@ -29,7 +29,9 @@ describe('首页与新建流程', () => {
     fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
     expect(await screen.findByText('选择牌阵')).toBeInTheDocument()
     expect(screen.getAllByText(/适用场景：/)).toHaveLength(registry.spreads.length)
-    expect(screen.getByText('适用场景：日运、快速提示、简单的是非参考')).toBeInTheDocument()
+    const scenario = screen.getByText('日运、快速提示、简单的是非参考')
+    expect(scenario).toHaveClass('spread-scenario')
+    expect(scenario.closest('.spread-item')).not.toBeNull()
 
     fireEvent.click(screen.getAllByRole('button', { name: '选择' })[0])
     expect(await screen.findByText('描述你的问题')).toBeInTheDocument()

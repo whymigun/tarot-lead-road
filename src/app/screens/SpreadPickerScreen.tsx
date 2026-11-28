@@ -15,15 +15,16 @@ export function SpreadPickerScreen({
       <p className="muted">不同牌阵适合不同深度的问题，先选一个开始。</p>
 
       {spreads.map((spread) => (
-        <div className="list-item" key={spread.id}>
+        <div className="list-item spread-item" key={spread.id}>
           <div>
             <strong>{spread.name}</strong>
             <p className="muted" style={{ margin: '6px 0' }}>
               {spread.description}
             </p>
             {spread.scenario && (
-              <p className="muted" style={{ margin: '0 0 8px' }}>
-                适用场景：{spread.scenario}
+              <p className="spread-scenario">
+                <span className="spread-scenario-label">适用场景：</span>
+                {spread.scenario}
               </p>
             )}
             <span className="chip">{spread.cardCount} 张牌</span>

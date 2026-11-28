@@ -19,6 +19,7 @@ body {
     radial-gradient(1px 1px at 82% 74%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
     radial-gradient(1px 1px at 48% 86%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
     linear-gradient(160deg, var(--bg-1) 0%, var(--bg-0) 55%, #060512 100%);
+  background-color: var(--bg-0);
   background-attachment: fixed;
 }
 
@@ -277,6 +278,29 @@ select:focus {
   border-radius: var(--radius);
   margin-bottom: 12px;
   background: rgba(255, 255, 255, 0.03);
+}
+
+/* 牌阵卡片不依赖页面背景透明显色，保证任何背景下都是深底浅字 */
+.spread-item {
+  background: linear-gradient(160deg, rgba(36, 27, 69, 0.92), rgba(18, 13, 42, 0.96));
+  border-color: var(--gold-soft);
+  color: var(--ink);
+}
+
+.spread-scenario {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.spread-scenario-label {
+  color: var(--gold);
+  font-weight: 600;
 }
 
 .link-btn {
