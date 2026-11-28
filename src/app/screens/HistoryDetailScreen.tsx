@@ -40,14 +40,17 @@ export function HistoryDetailScreen({ session, onBack, onContinue }: HistoryDeta
       </div>
 
       <h3>对话记录</h3>
-      <div className="chat-list">
-        {session.messages.length === 0 && <p className="muted">没有对话记录。</p>}
-        {session.messages.map((message) => (
-          <div className={`bubble ${message.role === 'ai' ? 'ai' : 'user'}`} key={message.id}>
-            {message.content}
-          </div>
-        ))}
-      </div>
+      {session.messages.length === 0 ? (
+        <p className="muted">没有对话记录。</p>
+      ) : (
+        <div className="chat-list">
+          {session.messages.map((message) => (
+            <div className={`bubble ${message.role === 'ai' ? 'ai' : 'user'}`} key={message.id}>
+              {message.content}
+            </div>
+          ))}
+        </div>
+      )}
 
       <h3>牌面与解读</h3>
       {session.reading ? (
