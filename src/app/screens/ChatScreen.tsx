@@ -297,7 +297,7 @@ export function ChatScreen({ session, onChanged }: ChatScreenProps) {
             </div>
           )}
           {phase === 'postreading' && showReading && (
-            <div className="card-panel" style={{ marginBottom: 12 }}>
+            <div style={{ marginBottom: 12 }}>
               <ReadingView session={session} />
             </div>
           )}

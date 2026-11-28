@@ -1,16 +1,47 @@
 :root {
-  --bg-0: #0b0a1f;
-  --bg-1: #1a1233;
-  --bg-2: #241b45;
-  --gold: #d4af37;
-  --gold-soft: rgba(212, 175, 55, 0.35);
-  --ink: #ede9f7;
-  --muted: #9c93b8;
-  --danger: #e07a7a;
-  --ok: #7ac9a3;
-  --line: rgba(237, 233, 247, 0.14);
+  /* 底色与氛围 · 晨星微光 */
+  --bg-0: #f5f4fa;
+  --primary: #6e5dc9;
+  --primary-soft: rgba(110, 93, 201, 0.12);
+  --primary-line: rgba(110, 93, 201, 0.22);
+  --accent: #f2c87e;
+  --accent-soft: rgba(242, 200, 126, 0.16);
+  --accent-deep: #8c6122;
+  /* 兼容旧引用：金色承担文字时统一落到深金，保证对比度 */
+  --gold: var(--accent-deep);
+
+  /* 文字层级 */
+  --ink: #252134;
+  --muted: #5f5a73;
+  --faint: #9a94ad;
+
+  /* 语义色（低饱和） */
+  --danger: #b25555;
+  --ok: #4e9a76;
+
+  /* 毛玻璃与描边 */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 24px rgba(84, 72, 140, 0.1);
+  --shadow: 0 16px 40px rgba(84, 72, 140, 0.16);
+  --line: rgba(37, 33, 52, 0.08);
+
+  /* 圆角刻度：8 / 12 / 16 / 20 */
+  --radius-sm: 8px;
+  --radius-control: 12px;
+  --radius: 16px;
+  --radius-lg: 20px;
+
+  /* 插画色板（统一画风） */
+  --ill-line: #7f70d2;
+  --ill-line-soft: rgba(127, 112, 210, 0.45);
+  --ill-pale: #ece7fa;
+  --ill-pale-deep: #dcd3f4;
+  --ill-fill-strong: rgba(127, 112, 210, 0.2);
+  --ill-gold: #f2c87e;
+  --ill-gold-deep: #e0af62;
+
+  /* 字体 */
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --radius: 14px;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
