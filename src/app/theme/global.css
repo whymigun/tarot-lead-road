@@ -76,6 +76,16 @@ select:focus {
   border-color: var(--gold-soft);
 }
 
+/* 原生下拉弹层默认白底，强制深色避免选项近白色文字看不清 */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: var(--bg-2);
+  color: var(--ink);
+}
+
 .app-shell {
   max-width: 1200px;
   margin: 0 auto;

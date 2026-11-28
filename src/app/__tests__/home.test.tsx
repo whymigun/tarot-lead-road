@@ -55,6 +55,22 @@ describe('首页与新建流程', () => {
     confirmSpy.mockRestore()
   })
 
+  it('问题类型下拉包含占位提示与全部类型', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
+    fireEvent.click((await screen.findAllByRole('button', { name: '选择' }))[0])
+    const select = (await screen.findByLabelText('问题类型')) as HTMLSelectElement
+    expect(Array.from(select.options).map((option) => option.textContent)).toEqual([
+      '请选择',
+      '感情',
+      '事业',
+      '学业',
+      '人际',
+      '财运',
+      '其他',
+    ])
+  })
+
   it('问题太短时阻止提交并提示', async () => {
     setup()
     fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
