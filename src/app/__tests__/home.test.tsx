@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createRegistry } from '../../config/registry'
 import { createSettingsStore } from '../../modules/settings'
 import { createFakeProvider } from '../../test/fakeProvider'
@@ -36,7 +36,8 @@ describe('首页与新建流程', () => {
     fireEvent.click(screen.getAllByRole('button', { name: '选择' })[0])
     expect(await screen.findByText('描述你的问题')).toBeInTheDocument()
 
-    fireEvent.change(screen.getByLabelText('问题类型'), { target: { value: '事业' } })
+    fireEvent.click(screen.getByLabelText('问题类型'))
+    fireEvent.click(screen.getByRole('option', { name: '事业' }))
     fireEvent.change(screen.getByLabelText('具体问题'), {
       target: { value: '我应该接受新的工作机会吗？' },
     })
@@ -55,13 +56,16 @@ describe('首页与新建流程', () => {
     confirmSpy.mockRestore()
   })
 
-  it('问题类型下拉包含占位提示与全部类型', async () => {
+  it('问题类型为自绘下拉，包含占位提示、全部类型且可选中', async () => {
     setup()
     fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
     fireEvent.click((await screen.findAllByRole('button', { name: '选择' }))[0])
-    const select = (await screen.findByLabelText('问题类型')) as HTMLSelectElement
-    expect(Array.from(select.options).map((option) => option.textContent)).toEqual([
-      '请选择',
+
+    const trigger = await screen.findByLabelText('问题类型')
+    expect(trigger).toHaveTextContent('请选择')
+    fireEvent.click(trigger)
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
       '感情',
       '事业',
       '学业',
@@ -69,13 +73,43 @@ describe('首页与新建流程', () => {
       '财运',
       '其他',
     ])
+
+    fireEvent.click(screen.getByRole('option', { name: '事业' }))
+    expect(trigger).toHaveTextContent('事业')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('每个牌阵都能进入表单并使用同一深色下拉', async () => {
+    const { registry } = setup()
+    fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
+    expect(await screen.findByText('选择牌阵')).toBeInTheDocument()
+
+    for (const spread of registry.spreads) {
+      const item = screen.getByText(spread.name).closest('.spread-item')
+      expect(item).not.toBeNull()
+      fireEvent.click(within(item as HTMLElement).getByRole('button', { name: '选择' }))
+
+      expect(await screen.findByText('描述你的问题')).toBeInTheDocument()
+      expect(screen.getByText(`当前牌阵：${spread.name}`)).toBeInTheDocument()
+
+      const trigger = screen.getByLabelText('问题类型')
+      expect(trigger).toHaveTextContent('请选择')
+      fireEvent.click(trigger)
+      expect(screen.getAllByRole('option')).toHaveLength(6)
+      fireEvent.keyDown(document, { key: 'Escape' })
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole('button', { name: '返回' }))
+      expect(await screen.findByText('选择牌阵')).toBeInTheDocument()
+    }
   })
 
   it('问题太短时阻止提交并提示', async () => {
     setup()
     fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
     fireEvent.click((await screen.findAllByRole('button', { name: '选择' }))[0])
-    fireEvent.change(await screen.findByLabelText('问题类型'), { target: { value: '感情' } })
+    fireEvent.click(await screen.findByLabelText('问题类型'))
+    fireEvent.click(screen.getByRole('option', { name: '感情' }))
     fireEvent.change(screen.getByLabelText('具体问题'), { target: { value: '太短了' } })
     fireEvent.click(screen.getByRole('button', { name: '开始澄清' }))
     expect(await screen.findByText(/至少 10 个字/)).toBeInTheDocument()

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { QuestionPerson, QuestionType } from '../../modules/session'
+import { SelectField } from '../components/SelectField'
 import { useServices } from '../services'
 
 const QUESTION_TYPES: QuestionType[] = ['感情', '事业', '学业', '人际', '财运', '其他']
@@ -74,18 +75,12 @@ export function QuestionFormScreen({ spreadId, spreadName, onBack, onCreated }: 
       <form className="card-panel" onSubmit={handleSubmit} aria-label="问题录入">
         <div className="field">
           <label htmlFor="question-type">问题类型</label>
-          <select
+          <SelectField
             id="question-type"
             value={type}
-            onChange={(e) => setType(e.target.value as QuestionType | '')}
-          >
-            <option value="">请选择</option>
-            {QUESTION_TYPES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+            options={QUESTION_TYPES.map((item) => ({ value: item, label: item }))}
+            onChange={(value) => setType(value as QuestionType | '')}
+          />
         </div>
 
         {type === '其他' && (

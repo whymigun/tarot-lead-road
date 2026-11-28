@@ -58,32 +58,94 @@ button.primary {
 }
 
 input,
-textarea,
-select {
+textarea {
   font-family: inherit;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(18, 13, 42, 0.7);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
   width: 100%;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: #8f86ab;
+}
+
 input:focus,
-textarea:focus,
-select:focus {
+textarea:focus {
   outline: none;
   border-color: var(--gold-soft);
 }
 
-/* 原生下拉弹层默认白底，强制深色避免选项近白色文字看不清 */
-select {
-  color-scheme: dark;
+/* 自绘下拉：不依赖浏览器原生弹层，任意环境下都是深底浅字 */
+.select-field {
+  position: relative;
 }
 
-select option {
-  background-color: var(--bg-2);
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  text-align: left;
   color: var(--ink);
+  background: rgba(18, 13, 42, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.select-trigger:hover:not(:disabled) {
+  border-color: var(--gold-soft);
+  background: rgba(18, 13, 42, 0.7);
+}
+
+.select-placeholder {
+  color: #8f86ab;
+}
+
+.select-arrow {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #1d1638;
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.select-option {
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  border: none;
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.select-option:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.select-option.selected {
+  color: var(--gold);
 }
 
 .app-shell {
@@ -140,7 +202,7 @@ select option {
 }
 
 .card-panel {
-  background: rgba(255, 255, 255, 0.04);
+  background: linear-gradient(160deg, rgba(36, 27, 69, 0.9), rgba(18, 13, 42, 0.94));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
