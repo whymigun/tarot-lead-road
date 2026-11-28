@@ -55,6 +55,7 @@
 | L3 | 浏览器直连任意 LLM 服务 | 仅支持开启 CORS 的 OpenAI 兼容服务 | 浏览器跨域限制；错误提示中引导自建代理 |
 | L4 | localStorage 安全存储 Key | 明文存储 + 显著风险提示 | 纯前端无更优解；提供清除配置入口 |
 | L5 | 独立 `draft` 存储键 | 会话状态自带续传能力，不设独立草稿键 | 简化存储模型，避免双写不一致 |
+| L6 | Wikimedia Commons 直连下载牌图 | 改从 GitHub 公版牌组镜像（mixvlad/TarotCards，720px）下载 | 构建环境无法访问 Wikimedia；素材同为 1909 年公版 RWS 扫描图，`npm run fetch-cards` 可重复执行 |
 
 ## 3. 用户流程与状态机
 
@@ -332,8 +333,8 @@ localStorage 键（前缀 `traot.v1.`，版本化）：
 
 ## 11. 牌面素材
 
-- 来源：Wikimedia Commons 的 Rider-Waite-Smith 扫描图（1909，Public Domain），实现时先验证下载源可用性。
-- 落地：78 张下载至 `public/cards/{cardId}.jpg`；构建校验脚本检查 78 个文件齐全。
+- 来源：1909 年 Rider-Waite-Smith 公版扫描图；Wikimedia Commons 不可达，改从 GitHub 公版镜像 `mixvlad/TarotCards` 的 720px 版本下载（见偏差台账 L6）。
+- 落地：`npm run fetch-cards` 将 78 张下载至 `public/cards/{cardId}.jpg`，已存在且大于 1KB 的文件自动跳过，可重复执行。
 - 降级：任何牌图缺失时渲染符号占位牌（卡名 + 符形），不阻塞流程；记入偏差台账。
 
 ## 12. 视觉与交互规范
