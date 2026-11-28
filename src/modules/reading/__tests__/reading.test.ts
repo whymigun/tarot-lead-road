@@ -9,6 +9,32 @@ const form: QuestionForm = {
   question: '是否应该接受新的工作机会？',
 }
 
+const celticPositions = [
+  ['present', '现状'],
+  ['challenge', '挑战'],
+  ['foundation', '根源'],
+  ['past', '过去'],
+  ['goal', '目标'],
+  ['near_future', '近期未来'],
+  ['self_attitude', '自我态度'],
+  ['environment', '外部环境'],
+  ['hopes_fears', '希望与恐惧'],
+  ['outcome', '最终结果'],
+] as const
+
+const celticCardIds = [
+  'major-00',
+  'major-01',
+  'wands-03',
+  'cups-10',
+  'swords-05',
+  'pentacles-02',
+  'major-21',
+  'cups-02',
+  'wands-08',
+  'major-10',
+]
+
 function makeSession(): Session {
   return {
     id: 's1',
@@ -41,6 +67,20 @@ const validReading = JSON.stringify({
   gentleNote: '选择权始终在你手中。',
 })
 
+function makeCelticSession(): Session {
+  return {
+    ...makeSession(),
+    spreadId: 'celtic-cross',
+    draw: {
+      cards: celticPositions.map(([positionId], index) => ({
+        cardId: celticCardIds[index],
+        positionId,
+        reversed: index % 3 === 1,
+      })),
+    },
+  }
+}
+
 describe('buildReadingMessages', () => {
   it('包含表单、对话、牌阵位置与牌义关键词', () => {
     const messages = buildReadingMessages(makeSession())
@@ -62,6 +102,16 @@ describe('buildReadingMessages', () => {
     expect(content).toContain('past')
     expect(content).toContain('present')
     expect(content).toContain('future')
+  })
+
+  it('凯尔特十字：暴露全部十个 positionId 与位置标题', () => {
+    const messages = buildReadingMessages(makeCelticSession())
+    const content = messages[messages.length - 1].content
+    for (const [id, title] of celticPositions) {
+      expect(content).toContain(id)
+      expect(content).toContain(title)
+    }
+    expect(content.match(/positionId：/g)).toHaveLength(10)
   })
 })
 
@@ -209,6 +259,38 @@ describe('generateReading', () => {
     delete session.draw
     await expect(generateReading(session, createFakeProvider([validReading]))).rejects.toThrow(
       '缺少抽牌结果',
+    )
+  })
+
+  it('凯尔特十字：模型用中文位置名作键时十张牌全部落位', async () => {
+    const positions = celticPositions.map(([, title], index) => ({
+      positionId: title,
+      interpretation: `第${index + 1}位解读`,
+    }))
+    const output = JSON.stringify({ overview: 'o', positions, advice: [], gentleNote: '' })
+    const reading = await generateReading(makeCelticSession(), createFakeProvider([output]))
+
+    expect(reading.degraded).toBeUndefined()
+    expect(reading.positions.map((p) => p.positionId)).toEqual(
+      celticPositions.map(([id]) => id),
+    )
+    expect(reading.positions.map((p) => p.interpretation)).toEqual(
+      celticPositions.map((_, index) => `第${index + 1}位解读`),
+    )
+  })
+
+  it('凯尔特十字：无键字符串数组按牌阵顺序落位', async () => {
+    const output = JSON.stringify({
+      overview: 'o',
+      positions: celticPositions.map((_, index) => `序位${index + 1}`),
+      advice: [],
+      gentleNote: '',
+    })
+    const reading = await generateReading(makeCelticSession(), createFakeProvider([output]))
+
+    expect(reading.degraded).toBeUndefined()
+    expect(reading.positions.map((p) => p.interpretation)).toEqual(
+      celticPositions.map((_, index) => `序位${index + 1}`),
     )
   })
 })
