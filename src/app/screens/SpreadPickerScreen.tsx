@@ -21,6 +21,11 @@ export function SpreadPickerScreen({
             <p className="muted" style={{ margin: '6px 0' }}>
               {spread.description}
             </p>
+            {spread.scenario && (
+              <p className="muted" style={{ margin: '0 0 8px' }}>
+                适用场景：{spread.scenario}
+              </p>
+            )}
             <span className="chip">{spread.cardCount} 张牌</span>
           </div>
           <button className="primary" onClick={() => onSelect(spread.id)}>

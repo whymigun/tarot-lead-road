@@ -24,10 +24,12 @@ function setup() {
 
 describe('首页与新建流程', () => {
   it('新建问题 → 澄清 → 返回首页可见会话 → 删除', async () => {
-    setup()
+    const { registry } = setup()
 
     fireEvent.click(screen.getByRole('button', { name: '新建问题' }))
     expect(await screen.findByText('选择牌阵')).toBeInTheDocument()
+    expect(screen.getAllByText(/适用场景：/)).toHaveLength(registry.spreads.length)
+    expect(screen.getByText('适用场景：日运、快速提示、简单的是非参考')).toBeInTheDocument()
 
     fireEvent.click(screen.getAllByRole('button', { name: '选择' })[0])
     expect(await screen.findByText('描述你的问题')).toBeInTheDocument()
