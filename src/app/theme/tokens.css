@@ -1,0 +1,16 @@
+:root {
+  --bg-0: #0b0a1f;
+  --bg-1: #1a1233;
+  --bg-2: #241b45;
+  --gold: #d4af37;
+  --gold-soft: rgba(212, 175, 55, 0.35);
+  --ink: #ede9f7;
+  --muted: #9c93b8;
+  --danger: #e07a7a;
+  --ok: #7ac9a3;
+  --line: rgba(237, 233, 247, 0.14);
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
