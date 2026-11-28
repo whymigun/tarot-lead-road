@@ -113,6 +113,15 @@ describe('buildReadingMessages', () => {
     }
     expect(content.match(/positionId：/g)).toHaveLength(10)
   })
+
+  it('按牌阵注入各自的解读要点', () => {
+    const threeCardContent = buildReadingMessages(makeSession())[1].content
+    expect(threeCardContent).toContain('【解读要点】')
+    expect(threeCardContent).toContain('时间线')
+
+    const celticContent = buildReadingMessages(makeCelticSession())[1].content
+    expect(celticContent).toContain('按十个位置逐一解读')
+  })
 })
 
 describe('parseReading', () => {

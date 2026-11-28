@@ -53,7 +53,7 @@ export function buildReadingMessages(session: Session): ChatMessage[] {
 ${transcript}
 
 【牌阵】${spread?.name ?? session.spreadId}（共 ${spread?.cardCount ?? cards.length} 位）
-【抽牌结果】
+${spread?.readingHint ? `【解读要点】${spread.readingHint}\n` : ''}【抽牌结果】
 ${drawLines}
 
 【写作要求】
