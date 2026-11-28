@@ -125,7 +125,7 @@ function AppInner() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <span className="brand">星语塔罗</span>
+        <span className="brand">星引路</span>
         <div className="row">
           {view.name !== 'home' && (
             <button className="link-btn" onClick={() => setView({ name: 'home' })}>

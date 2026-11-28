@@ -4,7 +4,7 @@ export function OnboardingScreen({ onSaved }: { onSaved: () => void }) {
   return (
     <div className="screen">
       <header style={{ textAlign: 'center', margin: '32px 0 28px' }}>
-        <h1 style={{ color: 'var(--gold)', letterSpacing: '0.18em', marginBottom: 8 }}>星语塔罗</h1>
+        <h1 style={{ color: 'var(--gold)', letterSpacing: '0.18em', marginBottom: 8 }}>星引路</h1>
         <p className="muted">在开始之前，先接入你自己的大模型接口</p>
       </header>
 

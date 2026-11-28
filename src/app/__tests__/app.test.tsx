@@ -23,7 +23,7 @@ function saveSettings(storage: MemoryStorage) {
 describe('App 配置门槛', () => {
   it('未配置时强制进入接入引导，无法进入首页', () => {
     render(<App registry={makeRegistry()} />)
-    expect(screen.getByText('星语塔罗')).toBeInTheDocument()
+    expect(screen.getByText('星引路')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '保存并开始' })).toBeInTheDocument()
     expect(screen.queryByText('我的问题')).not.toBeInTheDocument()
   })
