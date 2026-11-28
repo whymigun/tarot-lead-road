@@ -1,0 +1,19 @@
+# 星引路（Star Guide）运行环境要求
+#
+# 说明：本项目是纯前端 Node.js 工程，JavaScript 依赖由 npm 按
+# package.json / package-lock.json 自动安装。本文件不是 pip 依赖清单，
+# 仅用于说明运行与开发所需的环境条件。
+
+[必需]
+Node.js   >= 20.19（建议 22 LTS 及以上；开发环境为 v24）
+npm       >= 10
+现代浏览器   Chrome / Edge / Firefox / Safari（近两年版本）
+
+[运行时外部服务（BYOK，需自行准备）]
+一个 OpenAI 兼容接口的大模型服务：
+- Base URL   例如 https://your-provider.example.com/v1
+- API Key
+- 模型名称
+
+[可选]
+网络连接     仅 npm install 与 npm run fetch-cards 需要；牌面图片已随仓库提供
