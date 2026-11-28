@@ -29,7 +29,21 @@ export interface RegistryDeps {
   overrides?: RegistryOverrides
 }
 
-const ENABLED_SPREAD_IDS = ['three-card', 'celtic-cross']
+const ENABLED_SPREAD_IDS = [
+  'single',
+  'three-card',
+  'three-card-issue',
+  'three-card-action',
+  'three-card-relation',
+  'choice',
+  'five-cross',
+  'love-cross',
+  'hexagram',
+  'horseshoe',
+  'venus',
+  'celtic-cross',
+  'yearly',
+]
 
 export function createRegistry(deps: RegistryDeps = {}): AppRegistry {
   const storage = deps.storage ?? window.localStorage
