@@ -5,6 +5,9 @@ export const celticCrossSpread: Spread = {
   name: '凯尔特十字',
   description: '十张牌的经典牌阵，从现状、挑战到最终结果，全面展开一个问题。',
   cardCount: 10,
+  scenario: '复杂大事、长期困扰，需要全盘视角；解读难度偏高',
+  readingHint:
+    '按十个位置逐一解读，讲清挑战与核心问题的关系，再结合希望与恐惧看趋势结果；最后给出全局性建议。',
   positions: [
     { id: 'present', title: '现状', meaning: '当前局面与核心状况' },
     { id: 'challenge', title: '挑战', meaning: '正在面对的阻力与课题' },
