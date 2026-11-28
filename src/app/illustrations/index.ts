@@ -1,0 +1,7 @@
+export type { IllustrationProps } from './shared'
+export { Star4 } from './shared'
+export { CastleFigure, CastleMotif } from './CastleMotif'
+export { ConstellationFigure, ConstellationMotif } from './ConstellationMotif'
+export { RavenFigure, RavenMotif } from './RavenMotif'
+export { WitchFigure, WitchMotif } from './WitchMotif'
+export { HeroScene } from './HeroScene'

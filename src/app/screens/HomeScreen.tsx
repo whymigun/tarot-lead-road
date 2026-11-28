@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { SessionSummary } from '../../modules/session'
 import { getSpread } from '../../modules/spreads'
+import {
+  CastleMotif,
+  ConstellationMotif,
+  HeroScene,
+  RavenMotif,
+  WitchMotif,
+} from '../illustrations'
 import { useServices } from '../services'
 
 export interface HomeScreenProps {
@@ -53,25 +60,41 @@ export function HomeScreen({ onNew, onOpenSession, onHistory }: HomeScreenProps)
 
   return (
     <div className="screen">
-      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
-        <h2 style={{ margin: 0 }}>我的问题</h2>
+      <section className="home-hero reveal" aria-label="星引路">
+        <HeroScene className="home-hero-art" />
+        <div className="home-hero-copy">
+          <h1 className="home-hero-title">今夜，星光为你引路</h1>
+          <p className="home-hero-sub">一场与你自己的温柔对话</p>
+        </div>
+      </section>
+
+      <div className="row home-heading reveal reveal-delay-1">
+        <h2 className="home-heading-title">
+          <ConstellationMotif className="home-heading-star" />
+          我的问题
+        </h2>
         <button className="primary" onClick={onNew}>
           新建问题
         </button>
       </div>
-      <p className="muted">所有对话与解读只保存在本机浏览器中。</p>
+
+      <p className="muted home-privacy reveal reveal-delay-2">
+        <span>所有对话与解读只保存在本机浏览器中。</span>
+        <RavenMotif className="home-raven" />
+      </p>
 
       {error && <p className="error-text">{error}</p>}
 
       {items.length === 0 ? (
-        <div className="card-panel" style={{ textAlign: 'center', padding: '48px 20px' }}>
+        <div className="card-panel empty-state reveal reveal-delay-2">
+          <WitchMotif className="empty-state-witch" />
           <p>还没有问题。选一个牌阵，开始第一次塔罗咨询吧。</p>
           <button className="primary" onClick={onNew}>
             开始
           </button>
         </div>
       ) : (
-        <div style={{ marginTop: 16 }}>
+        <div className="home-list stagger">
           {items.map((item) => {
             const spread = getSpread(item.spreadId)
             const completed = item.status === 'completed'
@@ -108,6 +131,10 @@ export function HomeScreen({ onNew, onOpenSession, onHistory }: HomeScreenProps)
           })}
         </div>
       )}
+
+      <div className="home-horizon reveal reveal-delay-3" aria-hidden="true">
+        <CastleMotif className="home-horizon-castle" />
+      </div>
     </div>
   )
 }
